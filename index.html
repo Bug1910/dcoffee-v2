@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DCOFFEE — 城市裡的一杯靜謐</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="cursor"></div>
+
+  <nav class="navbar">
+    <a href="#" class="brand">DCOFFEE</a>
+    <div class="nav-links">
+      <a href="#about">關於</a>
+      <a href="#menu">菜單</a>
+      <a href="#gallery">空間</a>
+      <a href="#contact">聯絡</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-sub">SINCE 2019 · TAIPEI</p>
+      <h1 class="hero-title">城市角落<br>的靜謐</h1>
+      <p class="hero-desc">A Scent of Silence</p>
+      <a href="#menu" class="hero-btn">探索菜單</a>
+    </div>
+    <div class="scroll-hint">↓</div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-text">
+      <p class="section-label">ABOUT</p>
+      <h2>每一杯，都是<br>一個故事的開始</h2>
+      <p class="about-desc">
+        DCOFFEE 誕生於台北街角一棟老房子裡。<br>
+        我們相信，好的咖啡不只是飲料，<br>
+        而是讓人慢下來的理由。
+      </p>
+    </div>
+    <div class="about-stats">
+      <div class="stat">
+        <span class="stat-number" data-target="12">12</span>
+        <span class="stat-label">產地直送豆種</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" data-target="5000">5000</span>
+        <span class="stat-label">每月服務人次</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" data-target="6">6</span>
+        <span class="stat-label">年的堅持</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="parallax-divider">
+    <div class="parallax-text">
+      <p>從產地到你的手中</p>
+      <p>FARM TO CUP</p>
+    </div>
+  </section>
+
+  <section class="menu-section" id="menu">
+    <p class="section-label">MENU</p>
+    <h2>本季精選</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="手沖">
+        <div class="menu-overlay">
+          <span class="menu-name">手沖單品</span>
+          <span class="menu-price">NT$ 180</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="拿鐵">
+        <div class="menu-overlay">
+          <span class="menu-name">招牌拿鐵</span>
+          <span class="menu-price">NT$ 160</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80" alt="冷萃">
+        <div class="menu-overlay">
+          <span class="menu-name">冷萃咖啡</span>
+          <span class="menu-price">NT$ 200</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="卡布">
+        <div class="menu-overlay">
+          <span class="menu-name">卡布奇諾</span>
+          <span class="menu-price">NT$ 150</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-section" id="gallery">
+    <p class="section-label">SPACE</p>
+    <h2>我們的空間</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item large">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80" alt="空間1">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=600&q=80" alt="空間2">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=600&q=80" alt="空間3">
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="contact">
+    <div class="footer-content">
+      <h2 class="footer-brand">DCOFFEE</h2>
+      <p class="footer-address">台北市大安區復興南路一段 100 號</p>
+      <p class="footer-hours">週一至週五 08:00 – 21:00 ｜ 週末 09:00 – 22:00</p>
+      <div class="footer-links">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">預約訂位</a>
+      </div>
+    </div>
+    <p class="footer-copy">© 2024 DCOFFEE. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const cursor = document.querySelector('.cursor');
+    document.addEventListener('mousemove', function(event) {
+      cursor.style.left = event.clientX + 'px';
+      cursor.style.top  = event.clientY + 'px';
+    });
+
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 80) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    const statNumbers = document.querySelectorAll('.stat-number');
+    const counterObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.getAttribute('data-target'));
+          let current = 0;
+          const step = target / 60;
+          const timer = setInterval(function() {
+            current += step;
+            if (current >= target) {
+              current = target;
+              clearInterval(timer);
+            }
+            el.textContent = Math.floor(current);
+          }, 30);
+          counterObserver.unobserve(el);
+        }
+      });
+    });
+    statNumbers.forEach(function(el) {
+      el.textContent = '0';
+      counterObserver.observe(el);
+    });
+
+    const fadeElements = document.querySelectorAll(
+      '.about-text, .about-stats, .menu-card, .gallery-item, .footer-content'
+    );
+    const fadeObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+    fadeElements.forEach(function(el) {
+      fadeObserver.observe(el);
+    });
+
+    const smoothLinks = document.querySelectorAll('a[href^="#"]');
+    smoothLinks.forEach(function(link) {
+      link.addEventListener('click', function(event) {
+        event.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
