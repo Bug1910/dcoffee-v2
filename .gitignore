@@ -1,0 +1,24 @@
+# --- build / dependency dirs (rebuildable, never commit) ---
+.venv/
+venv/
+node_modules/
+build/
+dist/
+__pycache__/
+*.pyc
+
+# --- credentials (NEVER commit) ---
+.env
+.env.*
+!.env.example
+secrets/*
+!secrets/.env.example
+sb_profile/
+chrome_profile/
+cookies.json
+
+# --- OS / editor noise ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
